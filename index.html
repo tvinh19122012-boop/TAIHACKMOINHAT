@@ -349,63 +349,40 @@ img{content-visibility:auto}
 <div class="sub-gate" id="subGate">
   <div class="sub-gate-box">
     <div class="step-bar">
-      <div class="step-dot" id="stepDot1"><i class="fa-solid fa-thumbs-up"></i> <span>Like</span></div>
-      <div class="step-dot" id="stepDot2"><i class="fa-solid fa-bell"></i> <span>Sub</span></div>
-      <div class="step-dot opt" id="stepDot3"><i class="fa-solid fa-unlock"></i> <span>Box</span></div>
+      <div class="step-dot" id="stepDot1"><i class="fa-solid fa-bell"></i> <span>Sub 1</span></div>
+      <div class="step-dot" id="stepDot2"><i class="fa-solid fa-bell"></i> <span>Sub 2</span></div>
     </div>
 
-    <!-- BƯỚC 1: LIKE -->
+    <!-- BƯỚC 1: SUB KÊNH 1 -->
     <div class="gate-step active" id="gateStep1">
-      <div class="sub-gate-icon red"><i class="fa-solid fa-thumbs-up"></i></div>
-      <h2>Bước 1/3: Like & comment video</h2>
-      <p class="sub-gate-sub">Tìm và <span class="big-word mint"><i class="fa-solid fa-thumbs-up"></i> LIKE</span> & <b>comment</b> video do kênh SIKE đăng tải.</p>
-      <div class="video-card">
-        <div class="video-thumb icon-only"><i class="fa-brands fa-youtube"></i></div>
-        <div class="video-info"><div class="v-title">Chú ý: chỉ like & comment video do kênh SIKE đăng tải</div><div class="v-sub">Tìm trong kết quả tìm kiếm</div></div>
-      </div>
-      <div class="sub-gate-actions">
-        <a href="#" target="_blank" rel="noopener" class="btn-youtube" id="likeBtn" data-link="likeVideo"><i class="fa-solid fa-magnifying-glass"></i> Mở tìm kiếm</a>
-        <button class="btn-confirm" id="likeConfirm" disabled><i class="fa-solid fa-circle-check"></i> Tôi đã Like & Comment</button>
-      </div>
-      <div class="btn-confirm-note" id="likeNote"></div>
-    </div>
-
-    <!-- BƯỚC 2: SUB -->
-    <div class="gate-step" id="gateStep2">
       <div class="sub-gate-icon red"><i class="fa-solid fa-bell"></i></div>
-      <h2>Bước 2/3: Sub kênh</h2>
+      <h2>Bước 1/2: Sub kênh</h2>
       <p class="sub-gate-sub">Bấm nút đỏ bên dưới rồi <b>sub kênh</b>.</p>
       <div class="video-card">
         <div class="video-thumb icon-only"><i class="fa-brands fa-youtube"></i></div>
         <div class="video-info"><div class="v-title">Sub kênh này để tiếp tục vào web</div><div class="v-sub">youtube.com/@sikemodz</div></div>
       </div>
       <div class="sub-gate-actions">
-        <a href="#" target="_blank" rel="noopener" class="btn-youtube" id="subBtn" data-link="subChannel"><i class="fa-solid fa-bell"></i> Mở kênh & Sub</a>
-        <button class="btn-confirm" id="subConfirm" disabled><i class="fa-solid fa-circle-check"></i> Tôi đã Sub</button>
+        <a href="#" target="_blank" rel="noopener" class="btn-youtube" id="sub1Btn" data-link="subChannel1"><i class="fa-solid fa-bell"></i> Mở kênh & Sub</a>
+        <button class="btn-confirm" id="sub1Confirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Sub</button>
       </div>
-      <div class="btn-confirm-note" id="subNote"></div>
+      <div class="btn-confirm-note" id="sub1Note"></div>
     </div>
 
-    <!-- BƯỚC 3: BOX TELEGRAM + ZALO (TUỲ CHỌN) -->
-    <div class="gate-step" id="gateStep3">
-      <div class="sub-gate-icon tg"><i class="fa-brands fa-telegram-plane"></i></div>
-      <h2>Vào Box Để Nhận Hack No Vượt Link</h2>
-      <div class="box-hero">
-        <div class="big">Vào box hoặc không đều được</div>
-        <div class="small">Bạn có thể bấm nút vàng bên dưới để vào web ngay.</div>
-      </div>
-      <div class="box-list">
-        <div class="box-list-title"><i class="fa-solid fa-list-check"></i> Danh sách Box</div>
-        <div class="box-row tg"><span class="lbl"><i class="fa-brands fa-telegram-plane"></i>Telegram:</span><a href="#" data-link="telegram" data-show-url target="_blank" rel="noopener noreferrer"></a></div>
-        <div class="box-row zalo"><span class="lbl"><i class="fa-solid fa-comment-dots"></i>Zalo 1:</span><a href="#" data-link="zalo1" data-show-url target="_blank" rel="noopener noreferrer"></a></div>
-        <div class="box-row zalo"><span class="lbl"><i class="fa-solid fa-comment-dots"></i>Zalo 2:</span><a href="#" data-link="zalo2" data-show-url target="_blank" rel="noopener noreferrer"></a></div>
-        <div class="box-row zalo"><span class="lbl"><i class="fa-solid fa-comment-dots"></i>Zalo 3:</span><a href="#" data-link="zalo3" data-show-url target="_blank" rel="noopener noreferrer"></a></div>
+    <!-- BƯỚC 2: SUB KÊNH 2 -->
+    <div class="gate-step" id="gateStep2">
+      <div class="sub-gate-icon red"><i class="fa-solid fa-bell"></i></div>
+      <h2>Bước 2/2: Sub kênh</h2>
+      <p class="sub-gate-sub">Bấm nút đỏ bên dưới rồi <b>sub kênh</b>.</p>
+      <div class="video-card">
+        <div class="video-thumb icon-only"><i class="fa-brands fa-youtube"></i></div>
+        <div class="video-info"><div class="v-title">Sub kênh này để tiếp tục vào web</div><div class="v-sub">youtube.com/@sikexmodz</div></div>
       </div>
       <div class="sub-gate-actions">
-        <button class="btn-skip" id="btnSkipBox" type="button"><i class="fa-solid fa-forward"></i> Bỏ qua, vào web luôn</button>
-        <button class="copy-note-btn" id="btnCopyNote" type="button"><i class="fa-regular fa-copy"></i> Copy danh sách link</button>
+        <a href="#" target="_blank" rel="noopener" class="btn-youtube" id="sub2Btn" data-link="subChannel2"><i class="fa-solid fa-bell"></i> Mở kênh & Sub</a>
+        <button class="btn-confirm" id="sub2Confirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Sub</button>
       </div>
-      <div class="box-foot">Vào box xong quay lại đây, bấm <b>"Bỏ qua, vào web luôn"</b> để tiếp tục.</div>
+      <div class="btn-confirm-note" id="sub2Note"></div>
     </div>
   </div>
 </div>
@@ -449,20 +426,19 @@ img{content-visibility:auto}
 const BIN_URL = "https://api.jsonbin.io/v3/b/6aed7068ac6210605a71525d";
 
 /* ====== THỜI GIAN ====== */
-const TASK_NEED = { like: 7 * 1000, sub: 5 * 1000 };  // số giây ở ngoài web cần cho từng bước
 const GATE_TTL_MS = 10 * 60 * 1000;     // nhớ đã qua cổng trong 10 phút
 
 /* =====================================================================
    TẤT CẢ LINK NẰM Ở ĐÂY — sửa link chỉ cần sửa trong khối này
    ===================================================================== */
 const LINKS = {
-  // Bước 1: like video
-  likeVideo: "https://m.youtube.com/results?sp=mAEA&search_query=%F0%9F%94%A5SHARE+MENU+PROXY+SPUS+MOD+V11+C%C3%93+T%C3%8DNH+N%C4%82NG+%C4%90%E1%BB%8ANH+V%E1%BB%8A+V%C3%80+GHIM+%C4%90%E1%BA%A6U+SI%C3%8AU+X%E1%BB%8AN%F0%9F%98%B1",
+  // Bước 1: sub kênh 1
+  subChannel1: "https://youtube.com/@sikemodz?si=-Z8gxI97oc8iDh1m",
 
-  // Bước 2: sub kênh
-  subChannel: "https://youtube.com/@sikemodz?si=-Z8gxI97oc8iDh1m",
+  // Bước 2: sub kênh 2
+  subChannel2: "https://youtube.com/@sikexmodz?si=L4gZ3n3pzm6dbNyY",
 
-  // Bước 4: box Telegram / Zalo
+  // Telegram / Zalo (nút trên header)
   telegram:   "https://t.me/SIKEMODFF",
   zalo1:      "https://zalo.me/g/0hbi6p2gplz0idb9sfnz",
   zalo2:      "https://zalo.me/g/inj3bicbrjuz53itudvj",
@@ -484,7 +460,7 @@ document.querySelectorAll("[data-link]").forEach(a => {
 });
 
 // Thumbnail và link ngắn của video
-const VIDEO_ID = LINKS.likeVideo.split("/").pop().split("?")[0];
+const VIDEO_ID = "";
 document.querySelectorAll(".thumbVideo").forEach(img => {
   img.src = "https://i.ytimg.com/vi/" + VIDEO_ID + "/hqdefault.jpg";
 });
@@ -497,10 +473,10 @@ const postsContainer = $("postsContainer"), modalOverlay = $("downloadModal"), m
       modalContent = $("modalContent"), modalDownloadBtn = $("modalDownloadBtn");
 
 const subGate = $("subGate");
-const stepDots = [$("stepDot1"), $("stepDot2"), $("stepDot3")];
-const gateSteps = [$("gateStep1"), $("gateStep2"), $("gateStep3")];
+const stepDots = [$("stepDot1"), $("stepDot2")];
+const gateSteps = [$("gateStep1"), $("gateStep2")];
 
-const KEY = { tasks: "tasksPass_v11", tele: "teleJoined_v11" };
+const KEY = { tasks: "tasksPass_v12" };
 
 /* ----- Nhớ trạng thái đã qua cổng (localStorage, có hạn 10 phút) ----- */
 const gateMem = {};
@@ -516,43 +492,64 @@ function gateSet(key){
 }
 
 /* =====================================================================
-   BỘ ĐẾM THỜI GIAN CHO TỪNG BƯỚC (like 7 giây, sub 5 giây)
-   - Chỉ bắt đầu khi bấm nút mở.
-   - Chỉ cộng thời gian khi tab web đang ẩn (bạn đang ở ngoài web).
-   - Bấm nút mở lại khi đang đếm: không reset.
-   - Bấm "Tôi đã ..." khi chưa đủ thời gian ngoài web: chỉ báo, giữ nguyên bộ đếm.
-   - Đóng tab / thoát trình duyệt: mất tiến độ, không lưu lại.
+   CÁC BƯỚC SUB (mỗi bước 5 giây ở ngoài web)
+   - Bấm nút mở thì bắt đầu đếm. Chỉ cộng thời gian khi tab web đang ẩn.
+   - Bấm "Tôi đã Sub" khi chưa đủ 5 giây: chỉ báo, KHÔNG reset bộ đếm.
+   - Đóng tab / thoát trình duyệt: mất tiến độ.
    ===================================================================== */
-const TASKS = ["like", "sub"];
-const taskState = {};
-const taskDone  = {};
-const msgHoldUntil = {};
-TASKS.forEach(k => {
-  taskState[k] = { started: false, accum: 0, hiddenSince: 0 };
-  taskDone[k] = false;
-  msgHoldUntil[k] = 0;
-});
+const TASKS = ["sub1", "sub2"];
+const TASK_NEED = 5 * 1000;   // số giây ở ngoài web cần cho mỗi bước
+const taskDone = { sub1: false, sub2: false };
+const taskState = {
+  sub1: { started: false, accum: 0, hiddenSince: 0 },
+  sub2: { started: false, accum: 0, hiddenSince: 0 }
+};
 
 function taskElapsed(k){
   const s = taskState[k];
   if(!s.started) return 0;
-  return Math.max(0, s.accum + (s.hiddenSince ? Date.now() - s.hiddenSince : 0));
-}
-function taskLeftMs(k){
-  return Math.max(0, TASK_NEED[k] - taskElapsed(k));
+  return s.accum + (s.hiddenSince ? Date.now() - s.hiddenSince : 0);
 }
 function taskStart(k){
   const s = taskState[k];
   if(s.started) return;
   s.started = true;
-  s.accum = 0;
   s.hiddenSince = document.visibilityState === "hidden" ? Date.now() : 0;
+  saveState();
 }
-function taskReset(k){
-  const s = taskState[k];
-  s.started = false;
-  s.accum = 0;
-  s.hiddenSince = 0;
+
+/* Lưu tiến độ trong phiên trình duyệt: tải lại trang không làm mất bộ đếm,
+   đóng tab thì mất. */
+const STATE_KEY = "tasksState_v12";
+function saveState(){
+  try{ sessionStorage.setItem(STATE_KEY, JSON.stringify({ done: taskDone, st: taskState })); }catch(e){}
+}
+function loadState(){
+  try{
+    const saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+    if(!saved) return;
+    TASKS.forEach(k => {
+      taskDone[k] = !!(saved.done && saved.done[k]);
+      const st = saved.st && saved.st[k];
+      if(!st) return;
+      const s = taskState[k];
+      s.started = !!st.started;
+      s.accum = Number(st.accum) || 0;
+      s.hiddenSince = Number(st.hiddenSince) || 0;
+      // Trang vừa tải lại (thường là lúc bạn quay về từ YouTube): tính phần thời gian ngoài web tới lúc này
+      if(s.hiddenSince){
+        s.accum += Date.now() - s.hiddenSince;
+        s.hiddenSince = document.visibilityState === "hidden" ? Date.now() : 0;
+      }
+    });
+  }catch(e){}
+}
+function clearState(){
+  TASKS.forEach(k => {
+    taskDone[k] = false;
+    taskState[k] = { started: false, accum: 0, hiddenSince: 0 };
+  });
+  try{ sessionStorage.removeItem(STATE_KEY); }catch(e){}
 }
 document.addEventListener("visibilitychange", () => {
   const hidden = document.visibilityState === "hidden";
@@ -566,75 +563,9 @@ document.addEventListener("visibilitychange", () => {
       s.hiddenSince = 0;
     }
   });
+  saveState();
 });
-
-const TASK_UI = {
-  like: { btn: $("likeBtn"), confirm: $("likeConfirm"), note: $("likeNote"), label: "Like & Comment",
-          undoneMsg: "Chưa like & comment video, hãy quay lại làm rồi bấm lại nhé." },
-  sub:  { btn: $("subBtn"),  confirm: $("subConfirm"),  note: $("subNote"),  label: "Sub",
-          undoneMsg: "Chưa sub kênh, hãy quay lại sub kênh rồi bấm lại nhé." }
-};
-
-/* ----- Thông báo theo từng bước ----- */
-function warnTask(k, html){
-  const ui = TASK_UI[k];
-  msgHoldUntil[k] = Date.now() + 2800;
-  ui.note.innerHTML = '<i class="fa-solid fa-triangle-exclamation warn-note"></i> ' + html;
-  ui.note.classList.add("shake");
-  setTimeout(() => ui.note.classList.remove("shake"), 400);
-  if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
-}
-function okTask(k, html){
-  TASK_UI[k].note.innerHTML = '<i class="fa-solid fa-circle-check" style="color:var(--mint)"></i> ' + html;
-}
-
-/* ----- Cập nhật giao diện bước hiện tại ----- */
-function currentTaskKey(){
-  return TASKS.find(k => !taskDone[k]) || null;
-}
-function updateUI(){
-  const k = currentTaskKey();
-  if(!k) return;
-  const ui = TASK_UI[k];
-  if(Date.now() < msgHoldUntil[k]) return;
-
-  if(!taskState[k].started){
-    ui.confirm.disabled = true;
-    ui.btn.classList.remove("liked");
-    ui.note.innerHTML = '<i class="fa-regular fa-clock"></i> Bấm <b>"Mở"</b> trước, sau đó quay lại bấm <b>"Tôi đã ' + ui.label + '"</b>.';
-    return;
-  }
-  ui.confirm.disabled = false;
-  ui.btn.classList.add("liked");
-  okTask(k, 'Hãy ở ngoài web và làm xong. Xong thì quay lại bấm <b>"Tôi đã ' + ui.label + '"</b>.');
-}
-setInterval(updateUI, 250);
-
-/* ----- Gắn sự kiện cho 2 bước ----- */
-TASKS.forEach(k => {
-  const ui = TASK_UI[k];
-
-  ui.btn.addEventListener("click", () => {
-    taskStart(k);
-    ui.btn.classList.add("liked");
-    updateUI();
-  });
-
-  ui.confirm.addEventListener("click", () => {
-    if(!taskState[k].started){
-      warnTask(k, 'Bạn cần bấm <b>"Mở"</b> trước!');
-      return;
-    }
-    if(taskLeftMs(k) > 0){
-      warnTask(k, ui.undoneMsg);   // chưa đủ thời gian: chỉ báo, giữ nguyên bộ đếm
-      return;
-    }
-    taskReset(k);
-    taskDone[k] = true;
-    if(TASKS.every(t => taskDone[t])) gateSet(KEY.tasks);
-    renderCurrentStep();
-  });
-});
+loadState();
 
 /* ----- Điều hướng giữa các bước ----- */
 function showStep(n){
@@ -650,34 +581,57 @@ function setDots(current){
   TASKS.forEach((k, i) => { if(taskDone[k]) stepDots[i].classList.add("done"); });
 }
 function renderCurrentStep(){
-  const k = currentTaskKey();
-  const n = k ? TASKS.indexOf(k) + 1 : 3;
+  const k = TASKS.find(t => !taskDone[t]);
+  const n = k ? TASKS.indexOf(k) + 1 : 2;
   showStep(n);
   setDots(n);
 }
 
+/* ----- Nút mở link: bắt đầu đếm ----- */
+const UNDONE_MSG = {
+  sub1: "Chưa sub kênh, hãy quay lại sub kênh rồi bấm lại nhé.",
+  sub2: "Chưa sub kênh, hãy quay lại sub kênh rồi bấm lại nhé."
+};
+TASKS.forEach(k => {
+  $(k + "Btn").addEventListener("click", () => taskStart(k));
+});
+
+/* ----- Bấm "Tôi đã Sub": đủ 5 giây thì qua bước, chưa đủ thì chỉ báo ----- */
+TASKS.forEach(k => {
+  const note = $(k + "Note");
+  $(k + "Confirm").addEventListener("click", () => {
+    if(taskElapsed(k) < TASK_NEED){
+      note.innerHTML = '<i class="fa-solid fa-triangle-exclamation warn-note"></i> ' + UNDONE_MSG[k];
+      note.classList.add("shake");
+      setTimeout(() => note.classList.remove("shake"), 400);
+      if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
+      return;
+    }
+    taskDone[k] = true;
+    saveState();
+    if(TASKS.every(t => taskDone[t])){
+      // xong cả 2 bước: đóng cổng để vào trang
+      gateSet(KEY.tasks);
+      subGate.classList.remove("active");
+      document.body.style.overflow = "";
+      return;
+    }
+    renderCurrentStep();
+  });
+});
+
 /* ----- Kiểm tra khi tải trang ----- */
 function gateCheck(){
-  const tasksDone = gateGet(KEY.tasks);
-  if(tasksDone && gateGet(KEY.tele)){
+  if(gateGet(KEY.tasks)){
     subGate.classList.remove("active");
     document.body.style.overflow = "";
     return;
   }
-  if(tasksDone) TASKS.forEach(k => taskDone[k] = true);
+  if(TASKS.every(k => taskDone[k])) clearState();   // đã hết hạn 10 phút: làm lại từ đầu
   subGate.classList.add("active");
   document.body.style.overflow = "hidden";
   renderCurrentStep();
 }
-
-/* ----- Bước 3: bỏ qua box ----- */
-$("btnSkipBox").addEventListener("click", () => {
-  gateSet(KEY.tele);
-  stepDots[2].classList.add("done");
-  stepDots[2].classList.remove("active");
-  subGate.classList.remove("active");
-  document.body.style.overflow = "";
-});
 
 /* ===== Sao chép danh sách box ===== */
 function copyText(text){
@@ -701,29 +655,6 @@ function fallbackCopy(text){
     return ok;
   }catch(e){ return false; }
 }
-const btnCopyNote = $("btnCopyNote");
-btnCopyNote.addEventListener("click", async () => {
-  const text = [
-    "Vào Box Để Nhận Hack No Vượt Link",
-    "Telegram: " + LINKS.telegram,
-    "Zalo 1: " + LINKS.zalo1,
-    "Zalo 2: " + LINKS.zalo2,
-    "Zalo 3: " + LINKS.zalo3
-  ].join("\n");
-  const success = await copyText(text);
-  const original = btnCopyNote.innerHTML;
-  if(success){
-    btnCopyNote.classList.add("copied");
-    btnCopyNote.innerHTML = '<i class="fa-solid fa-check"></i> Đã copy danh sách link!';
-  } else {
-    btnCopyNote.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Không copy được, hãy bôi đen link';
-  }
-  setTimeout(() => {
-    btnCopyNote.classList.remove("copied");
-    btnCopyNote.innerHTML = original;
-  }, 2000);
-});
-
 /* ===== Dữ liệu bài đăng (JSONBin) ===== */
 let posts = [];
 
