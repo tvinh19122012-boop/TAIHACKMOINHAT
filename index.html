@@ -522,10 +522,10 @@ const GATE_TTL_MS = 10 * 60 * 1000;     // Nhớ đã qua cổng trong 10 phút
    ===================================================================== */
 const LINKS = {
   // Bước 1: like video
-  subChannel1: "https://youtu.be/T4GlPDLO06I?si=AVSrL_-Bx9pHnxPn",
+  subChannel1: "https://www.youtube.com/watch?v=T4GlPDLO06I",
 
   // Bước 2: sub kênh
-  subChannel2: "https://youtube.com/@sikemodz?si=_wuugPR9puP8m772",
+  subChannel2: "https://www.youtube.com/@sikemodz",
 
   // Telegram / Zalo
   telegram:   "https://t.me/SIKEMODFF",
@@ -602,7 +602,7 @@ function gateSet(key){
 }
 
 const TASKS = ["sub1", "sub2"];
-const TASK_NEED = 5 * 1000;
+const TASK_NEED = 3 * 1000;
 const taskDone = { sub1: false, sub2: false };
 const taskState = {
   sub1: { started: false, accum: 0, hiddenSince: 0 },
@@ -701,6 +701,8 @@ TASKS.forEach(k => {
   btn.addEventListener("click", () => taskStart(k));
   confirm.addEventListener("click", () => {
     if(taskElapsed(k) < TASK_NEED){
+      taskState[k] = { started: false, accum: 0, hiddenSince: 0 };
+      saveState();
       note.innerHTML = '<i class="fa-solid fa-triangle-exclamation warn-note"></i> ' + UNDONE_MSG[k];
       note.classList.add("shake");
       setTimeout(() => note.classList.remove("shake"), 400);
