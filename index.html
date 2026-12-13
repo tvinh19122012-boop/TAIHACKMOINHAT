@@ -63,7 +63,7 @@ body,.post-card,.modal-content,.guide-line,.post-title,.modal-title{
   -webkit-user-select:text;
   user-select:text;
 }
-button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtube,.btn-confirm{
+button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtube,.btn-confirm,.cat-tab,.section-view-all,.post-cat-badge{
   -webkit-user-select:none;
   user-select:none;
   -webkit-tap-highlight-color:transparent;
@@ -135,7 +135,7 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
 
 /* ===== TOOLBAR (SEARCH + COUNT + REFRESH) ===== */
 .toolbar{
-  display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;
 }
 .search-wrap{
   position:relative;flex:1;min-width:220px;
@@ -174,6 +174,66 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
 .btn-refresh{padding:10px 14px;border-radius:14px}
 .btn-refresh.spinning i{animation:spin .8s linear infinite}
 
+/* ===== CATEGORY BAR ===== */
+.category-bar{
+  display:flex;align-items:center;gap:8px;margin-bottom:22px;
+  overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.category-bar::-webkit-scrollbar{display:none}
+.cat-tab{
+  flex-shrink:0;
+  padding:9px 15px;border-radius:14px;font-size:13px;font-weight:700;
+  border:1px solid var(--bd);background:var(--glass);color:var(--txt-2);
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:all .2s var(--ease);
+}
+.cat-tab:hover{border-color:var(--bd-hi);color:var(--txt);background:var(--glass-2)}
+.cat-tab.active{
+  background:rgba(125,249,214,.12);
+  border-color:rgba(125,249,214,.48);
+  color:var(--mint);
+  box-shadow:0 4px 16px rgba(125,249,214,.14);
+}
+.cat-tab .cat-count{
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;
+  background:rgba(255,255,255,.07);color:var(--txt-3);
+}
+.cat-tab.active .cat-count{
+  background:rgba(125,249,214,.18);color:var(--mint);
+}
+
+/* ===== CATEGORY SECTIONS ===== */
+.category-section{margin-bottom:32px}
+.category-section:last-child{margin-bottom:0}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding:10px 16px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid var(--bd);
+}
+.section-title{
+  display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;letter-spacing:-.2px;color:var(--txt);
+}
+.section-icon{
+  width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;background:rgba(255,214,10,.12);color:var(--gold);border:1px solid rgba(255,214,10,.25);
+}
+.section-icon.ff{background:rgba(255,94,58,.14);color:#ff6b4a;border-color:rgba(255,94,58,.3)}
+.section-icon.lq{background:rgba(96,165,250,.14);color:#60a5fa;border-color:rgba(96,165,250,.3)}
+.section-icon.pubg{background:rgba(250,204,21,.14);color:#facc15;border-color:rgba(250,204,21,.3)}
+.section-icon.tool{background:rgba(125,249,214,.14);color:var(--mint);border-color:rgba(125,249,214,.3)}
+.section-count{
+  font-size:12px;font-weight:700;color:var(--txt-3);
+  background:rgba(255,255,255,.05);padding:2px 10px;border-radius:10px;border:1px solid var(--bd);
+}
+.section-view-all{
+  font-size:12.5px;font-weight:700;color:var(--mint);background:transparent;border:none;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:8px;
+  transition:background .2s,color .2s;
+}
+.section-view-all:hover{background:rgba(125,249,214,.1);color:var(--gold)}
+
 /* ===== POSTS GRID ===== */
 .posts-grid{
   display:grid;
@@ -191,8 +251,15 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
 }
 .post-card .post-title{
   font-size:17.5px;font-weight:800;letter-spacing:-.3px;color:var(--txt);margin-bottom:10px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
+.post-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.post-cat-badge{
+  font-size:11px;font-weight:700;color:var(--mint);background:rgba(125,249,214,.1);
+  padding:3px 10px;border-radius:12px;border:1px solid rgba(125,249,214,.25);
+  cursor:pointer;transition:background .2s,border-color .2s;
+}
+.post-cat-badge:hover{background:rgba(125,249,214,.2);border-color:rgba(125,249,214,.5)}
 .post-card .post-title .post-id{
   font-size:11px;font-weight:700;color:var(--gold);background:rgba(255,214,10,.1);
   padding:3px 10px;border-radius:12px;border:1px solid rgba(255,214,10,.25);flex-shrink:0;
@@ -488,6 +555,9 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
     </div>
   </div>
 
+  <!-- THANH TÁCH MỤC -->
+  <div class="category-bar" id="categoryBar" role="tablist" aria-label="Danh mục bài viết"></div>
+
   <div id="postsContainer"></div>
 </main>
 
@@ -542,13 +612,11 @@ const LINKS = {
 
 const $ = id => document.getElementById(id);
 
-// Gắn link vào mọi phần tử có data-link
 document.querySelectorAll("[data-link]").forEach(a => {
   const url = LINKS[a.dataset.link];
   if(url) a.href = url;
 });
 
-// Tự động trích xuất YouTube Video ID từ LINKS.subChannel1 để đồng bộ thumbnail & link ngắn
 function extractYouTubeId(url){
   const m = String(url || "").match(/(?:youtu\.be\/|v=|\/shorts\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : "CAknYzBwBEY";
@@ -562,6 +630,7 @@ document.querySelectorAll(".videoShort").forEach(el => {
 });
 
 const postsContainer = $("postsContainer");
+const categoryBar = $("categoryBar");
 const modalOverlay = $("downloadModal");
 const modalTitle = $("modalTitle");
 const modalContent = $("modalContent");
@@ -772,12 +841,46 @@ function formatDesc(text){
   return escaped.replace(/(https?:\/\/[^\s<>"']+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
-/* ===== DỮ LIỆU BÀI ĐĂNG (JSONBIN) ===== */
+/* ===== PHÂN MỤC (KHÔNG CÓ "KHÁC" — CHỈ HIỆN BÀI ĐÃ THÊM VÀO MỤC) ===== */
 let posts = [];
+let customCategories = [];
 let searchQuery = "";
+let activeCategory = "ALL";
+
+function getPostCategories(p){
+  if(p && Array.isArray(p.categories)){
+    return [...new Set(p.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác"))];
+  }
+  const single = (p && p.category ? String(p.category) : "").trim();
+  if(single && single.toLowerCase() !== "khác") return [single];
+  return [];
+}
+
+function getCategoryMeta(cat){
+  const c = String(cat || "").toLowerCase();
+  if(c.includes("free")) return { icon: "fa-fire", cls: "ff" };
+  if(c.includes("liên quân") || c.includes("lien quan") || c === "lq") return { icon: "fa-shield-halved", cls: "lq" };
+  if(c.includes("pubg")) return { icon: "fa-crosshairs", cls: "pubg" };
+  if(c.includes("roblox")) return { icon: "fa-cubes", cls: "tool" };
+  if(c.includes("app") || c.includes("tool")) return { icon: "fa-toolbox", cls: "tool" };
+  if(c.includes("ios") || c.includes("iphone") || c.includes("ipa")) return { icon: "fa-mobile-screen", cls: "lq" };
+  if(c.includes("android") || c.includes("apk")) return { icon: "fa-robot", cls: "tool" };
+  return { icon: "fa-folder", cls: "" };
+}
+
+function sortCategories(cats){
+  const orderMap = new Map(customCategories.map((c, idx) => [c, idx]));
+  return [...cats].sort((a, b) => {
+    const ia = orderMap.has(a) ? orderMap.get(a) : 9999;
+    const ib = orderMap.has(b) ? orderMap.get(b) : 9999;
+    if(ia !== ib) return ia - ib;
+    return a.localeCompare(b, "vi");
+  });
+}
 
 function renderSkeletons(){
   postCount.textContent = "Đang tải...";
+  categoryBar.innerHTML = "";
   postsContainer.innerHTML = `<div class="posts-grid">${Array.from({ length: 4 }, () => `
     <div class="post-card glass skeleton-card">
       <div class="skel skel-title"></div>
@@ -793,14 +896,24 @@ async function fetchPosts(isManual = false){
     const res = await fetch(BIN_URL, { headers: { "X-Bin-Meta": "false" }, cache: "no-store" });
     if(!res.ok) throw new Error("Server trả mã " + res.status);
     const data = await res.json();
-    if(Array.isArray(data)) posts = data;
-    else if(data && Array.isArray(data.posts)) posts = data.posts;
-    else posts = [];
+    if(Array.isArray(data)){
+      posts = data;
+      customCategories = [];
+    } else if(data && typeof data === "object"){
+      posts = Array.isArray(data.posts) ? data.posts : [];
+      customCategories = Array.isArray(data.categories)
+        ? data.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác")
+        : [];
+    } else {
+      posts = [];
+      customCategories = [];
+    }
     renderPosts();
     if(isManual) showToast("Đã cập nhật danh sách mới nhất");
   }catch(e){
     console.error("fetchPosts lỗi:", e);
     postCount.textContent = "Lỗi tải";
+    categoryBar.innerHTML = "";
     postsContainer.innerHTML = `
       <div class="empty-state">
         <i class="fa-solid fa-cloud-exclamation"></i>
@@ -814,30 +927,103 @@ async function fetchPosts(isManual = false){
   }
 }
 
+function renderCategoryBar(){
+  const counts = {};
+  customCategories.forEach(c => { counts[c] = 0; });
+  const categorizedPosts = posts.filter(p => getPostCategories(p).length > 0);
+  categorizedPosts.forEach(p => {
+    getPostCategories(p).forEach(c => {
+      counts[c] = (counts[c] || 0) + 1;
+    });
+  });
+
+  const cats = sortCategories(Object.keys(counts).filter(c => counts[c] > 0 || customCategories.includes(c)));
+  if(!cats.length){
+    categoryBar.innerHTML = "";
+    return;
+  }
+  if(activeCategory !== "ALL" && counts[activeCategory] === undefined){
+    activeCategory = "ALL";
+  }
+
+  const tabsHtml = [
+    `<button type="button" class="cat-tab ${activeCategory === "ALL" ? "active" : ""}" data-cat="ALL" role="tab" aria-selected="${activeCategory === "ALL"}">
+      <i class="fa-solid fa-layer-group"></i> <span>Tất cả</span> <span class="cat-count">${categorizedPosts.length}</span>
+    </button>`,
+    ...cats.map(cat => {
+      const meta = getCategoryMeta(cat);
+      const isActive = activeCategory === cat;
+      return `<button type="button" class="cat-tab ${isActive ? "active" : ""}" data-cat="${escapeHtml(cat)}" role="tab" aria-selected="${isActive}">
+        <i class="fa-solid ${meta.icon}"></i> <span>${escapeHtml(cat)}</span> <span class="cat-count">${counts[cat]}</span>
+      </button>`;
+    })
+  ].join("");
+
+  categoryBar.innerHTML = tabsHtml;
+}
+
+categoryBar.addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat]");
+  if(!btn) return;
+  activeCategory = btn.dataset.cat;
+  renderPosts();
+});
+
 function getFilteredPosts(){
   const q = searchQuery.trim().toLowerCase();
-  if(!q) return posts;
-  return posts.filter(p =>
-    String(p.title || "").toLowerCase().includes(q) ||
-    String(p.desc || "").toLowerCase().includes(q) ||
-    String(p.id || "").toLowerCase().includes(q)
-  );
+  return posts.filter(p => {
+    const cats = getPostCategories(p);
+    // Chỉ hiển thị bài đã được thêm vào ít nhất 1 mục
+    if(cats.length === 0) return false;
+    if(activeCategory !== "ALL" && !cats.includes(activeCategory)) return false;
+    if(!q) return true;
+    return (
+      String(p.title || "").toLowerCase().includes(q) ||
+      String(p.desc || "").toLowerCase().includes(q) ||
+      cats.some(c => c.toLowerCase().includes(q)) ||
+      String(p.id || "").toLowerCase().includes(q)
+    );
+  });
+}
+
+function renderCardHtml(p){
+  const idStr = String(p.id ?? "");
+  const cats = getPostCategories(p);
+  return `
+    <article class="post-card glass">
+      <div class="post-title">
+        <span>${escapeHtml(p.title)}</span>
+        <div class="post-badges">
+          ${cats.map(c => `<button type="button" class="post-cat-badge" data-jump-cat="${escapeHtml(c)}" title="Lọc mục ${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}
+          <span class="post-id">#${escapeHtml(idStr.slice(-6))}</span>
+        </div>
+      </div>
+      ${p.image ? `<img src="${escapeHtml(p.image)}" class="post-image" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
+      <div class="post-meta">
+        <button type="button" class="btn-download" data-open-id="${escapeHtml(idStr)}">
+          <i class="fa-solid fa-download"></i> Tải xuống
+        </button>
+      </div>
+    </article>`;
 }
 
 function renderPosts(){
+  renderCategoryBar();
+  const categorizedTotal = posts.filter(p => getPostCategories(p).length > 0).length;
   const list = getFilteredPosts();
-  if(searchQuery.trim()){
-    postCount.innerHTML = `Tìm thấy <b>${list.length}</b>/${posts.length}`;
+
+  if(searchQuery.trim() || activeCategory !== "ALL"){
+    postCount.innerHTML = `Hiển thị <b>${list.length}</b>/${categorizedTotal}`;
   } else {
-    postCount.innerHTML = `Tổng: <b>${posts.length}</b> bài`;
+    postCount.innerHTML = `Tổng: <b>${categorizedTotal}</b> bài`;
   }
 
-  if(!posts || posts.length === 0){
+  if(!posts || posts.length === 0 || categorizedTotal === 0){
     postsContainer.innerHTML = `
       <div class="empty-state">
         <i class="fa-regular fa-newspaper"></i>
-        <h3>Chưa có bài viết</h3>
-        <p>Hiện chưa có nội dung nào được đăng.</p>
+        <h3>Chưa có bài viết trong mục nào</h3>
+        <p>Hiện chưa có nội dung nào được phân vào các mục.</p>
       </div>`;
     return;
   }
@@ -846,32 +1032,58 @@ function renderPosts(){
     postsContainer.innerHTML = `
       <div class="empty-state">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <h3>Không tìm thấy kết quả</h3>
-        <p>Không có bài viết nào khớp với "${escapeHtml(searchQuery)}".</p>
+        <h3>Không có bài viết nào</h3>
+        <p>${activeCategory !== "ALL" ? `Chưa có bài viết nào trong mục "${escapeHtml(activeCategory)}".` : "Không có bài viết nào khớp với từ khóa tìm kiếm."}</p>
+        ${activeCategory !== "ALL" ? `<button type="button" class="btn-download" id="resetCatBtn"><i class="fa-solid fa-layer-group"></i> Xem tất cả mục</button>` : ""}
       </div>`;
+    const resetBtn = $("resetCatBtn");
+    if(resetBtn) resetBtn.addEventListener("click", () => { activeCategory = "ALL"; renderPosts(); });
     return;
   }
 
-  postsContainer.innerHTML = `<div class="posts-grid">${list.map(p => {
-    const idStr = String(p.id ?? "");
-    return `
-      <article class="post-card glass">
-        <div class="post-title">
-          <span>${escapeHtml(p.title)}</span>
-          <span class="post-id">#${escapeHtml(idStr.slice(-6))}</span>
-        </div>
-        ${p.image ? `<img src="${escapeHtml(p.image)}" class="post-image" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
-        <div class="post-meta">
-          <button type="button" class="btn-download" data-open-id="${escapeHtml(idStr)}">
-            <i class="fa-solid fa-download"></i> Tải xuống
-          </button>
-        </div>
-      </article>`;
-  }).join("")}</div>`;
+  // Khi đang xem "Tất cả": tách riêng từng mục
+  if(activeCategory === "ALL"){
+    const groups = {};
+    list.forEach(p => {
+      getPostCategories(p).forEach(c => {
+        if(!groups[c]) groups[c] = [];
+        groups[c].push(p);
+      });
+    });
+    const orderedCats = sortCategories(Object.keys(groups));
+
+    postsContainer.innerHTML = orderedCats.map(cat => {
+      const items = groups[cat];
+      const meta = getCategoryMeta(cat);
+      return `
+        <section class="category-section" aria-label="Mục ${escapeHtml(cat)}">
+          <div class="section-header">
+            <div class="section-title">
+              <div class="section-icon ${meta.cls}"><i class="fa-solid ${meta.icon}"></i></div>
+              <span>${escapeHtml(cat)}</span>
+              <span class="section-count">${items.length} bài</span>
+            </div>
+            ${orderedCats.length > 1 ? `<button type="button" class="section-view-all" data-jump-cat="${escapeHtml(cat)}">Lọc mục này <i class="fa-solid fa-arrow-right"></i></button>` : ""}
+          </div>
+          <div class="posts-grid">${items.map(renderCardHtml).join("")}</div>
+        </section>`;
+    }).join("");
+    return;
+  }
+
+  // Khi đã chọn 1 mục cụ thể
+  postsContainer.innerHTML = `<div class="posts-grid">${list.map(renderCardHtml).join("")}</div>`;
 }
 
-// Event delegation cho nút "Tải xuống" trên từng bài viết
+// Event delegation cho nút "Tải xuống" & "Lọc mục"
 postsContainer.addEventListener("click", e => {
+  const jumpBtn = e.target.closest("[data-jump-cat]");
+  if(jumpBtn){
+    activeCategory = jumpBtn.dataset.jumpCat;
+    renderPosts();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   const btn = e.target.closest("[data-open-id]");
   if(!btn) return;
   openDownloadModal(btn.dataset.openId);
