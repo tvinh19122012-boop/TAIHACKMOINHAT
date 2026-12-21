@@ -876,13 +876,16 @@ let customCategories = [];
 let searchQuery = "";
 let activeCategory = "ALL";
 
+const FALLBACK_CAT = "Mới đăng";
 function getPostCategories(p){
+  let cats = [];
   if(p && Array.isArray(p.categories)){
-    return [...new Set(p.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác"))];
+    cats = p.categories.map(c => String(c || "").trim());
+  } else if(p && p.category){
+    cats = [String(p.category).trim()];
   }
-  const single = (p && p.category ? String(p.category) : "").trim();
-  if(single && single.toLowerCase() !== "khác") return [single];
-  return [];
+  cats = [...new Set(cats.filter(c => c && c.toLowerCase() !== "khác"))];
+  return cats.length ? cats : [FALLBACK_CAT];
 }
 
 function getCategoryMeta(cat){
@@ -918,13 +921,26 @@ function renderSkeletons(){
     </div>`).join("")}</div>`;
 }
 
+/* Ưu tiên posts.json cạnh index.html; nếu không có/rỗng thì dùng JSONBin làm dự phòng */
+async function loadPostsSource(){
+  try{
+    const r = await fetch("posts.json?t=" + Date.now(), { cache: "no-store" });
+    if(r.ok){
+      const j = await r.json();
+      const n = Array.isArray(j) ? j.length : (j && Array.isArray(j.posts) ? j.posts.length : 0);
+      if(n > 0) return j;
+    }
+  }catch(e){ console.warn("Không đọc được posts.json, chuyển sang JSONBin", e); }
+  const r2 = await fetch(BIN_URL, { headers: { "X-Bin-Meta": "false" }, cache: "no-store" });
+  if(!r2.ok) throw new Error("Server trả mã " + r2.status);
+  return await r2.json();
+}
+
 async function fetchPosts(isManual = false){
   renderSkeletons();
   if(isManual) refreshBtn.classList.add("spinning");
   try{
-    const res = await fetch(BIN_URL, { headers: { "X-Bin-Meta": "false" }, cache: "no-store" });
-    if(!res.ok) throw new Error("Server trả mã " + res.status);
-    const data = await res.json();
+    const data = await loadPostsSource();
     if(Array.isArray(data)){
       posts = data;
       customCategories = [];
@@ -1051,8 +1067,8 @@ function renderPosts(){
     postsContainer.innerHTML = `
       <div class="empty-state">
         <i class="fa-regular fa-newspaper"></i>
-        <h3>Chưa có bài viết trong mục nào</h3>
-        <p>Hiện chưa có nội dung nào được phân vào các mục.</p>
+        <h3>Chưa có bài viết nào</h3>
+        <p>Chưa có nội dung nào được đăng. Bấm "Làm mới" để tải lại.</p>
       </div>`;
     return;
   }
