@@ -7,12 +7,6 @@
 <meta name="description" content="Download Hub — Kho chia sẻ link tải nhanh chóng, gọn nhẹ và an toàn.">
 <title>Download Hub</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0e15'/%3E%3Cpath d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%237df9d6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preconnect" href="https://api.jsonbin.io" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -33,7 +27,7 @@
 }
 html{scroll-behavior:smooth}
 body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   background:var(--bg);
   color:var(--txt);
   min-height:100vh;
@@ -469,80 +463,64 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Icon fallback tự chứa, không tải font/icon ngoài */
+i[class*="fa-"]{font-style:normal;display:inline-block;line-height:1}
+i[class*="fa-"]::before{content:"•"}
+i.fa-bolt::before{content:"⚡"}
+i.fa-thumbs-up::before{content:"👍"}
+i.fa-bell::before{content:"🔔"}
+i.fa-comment::before,i.fa-comment-dots::before{content:"💬"}
+i.fa-play::before,i.fa-youtube::before{content:"▶"}
+i.fa-telegram-plane::before{content:"✈"}
+i.fa-tiktok::before{content:"♪"}
+i.fa-rocket::before{content:"🚀"}
+i.fa-circle-check::before{content:"✓"}
+i.fa-triangle-exclamation::before,i.fa-cloud-exclamation::before{content:"!"}
+i.fa-xmark::before{content:"×"}
+i.fa-magnifying-glass::before{content:"⌕"}
+i.fa-rotate-right::before{content:"↻"}
+i.fa-download::before{content:"⬇"}
+i.fa-copy::before{content:"⧉"}
+i.fa-circle-question::before{content:"?"}
+i.fa-layer-group::before{content:"▦"}
+i.fa-fire::before{content:"🔥"}
+i.fa-shield-halved::before{content:"◆"}
+i.fa-crosshairs::before{content:"◎"}
+i.fa-cubes::before{content:"▣"}
+i.fa-toolbox::before{content:"🔧"}
+i.fa-mobile-screen::before{content:"▯"}
+i.fa-robot::before{content:"☺"}
+i.fa-folder::before{content:"▰"}
+i.fa-newspaper::before{content:"▤"}
+
 </style>
 </head>
 <body>
 
-<!-- ===== CỔNG CHẶN ===== -->
+<!-- ===== CỔNG CHẶN 1 BƯỚC ===== -->
 <div class="sub-gate" id="subGate" role="dialog" aria-modal="true" aria-label="Xác nhận mở khóa trang">
   <div class="sub-gate-box">
     <div class="step-bar">
-      <div class="step-dot" id="stepDot1"><i class="fa-solid fa-thumbs-up"></i> <span>Like video</span></div>
-      <div class="step-dot" id="stepDot2"><i class="fa-solid fa-bell"></i> <span>Sub kênh</span></div>
-      <div class="step-dot" id="stepDot3"><i class="fa-solid fa-comment"></i> <span>Comment video</span></div>
+      <div class="step-dot active" id="stepDot1"><i class="fa-solid fa-bell"></i> <span>Sub kênh</span></div>
     </div>
 
-    <!-- BƯỚC 1: LIKE VIDEO -->
     <div class="gate-step active" id="gateStep1">
-      <div class="sub-gate-icon"><i class="fa-solid fa-thumbs-up"></i></div>
-      <h2>Bước 1/3: Like video</h2>
-      <p class="sub-gate-sub">Bấm nút đỏ bên dưới rồi <b>like video</b>.</p>
-      <div class="video-card">
-        <div class="video-thumb">
-          <img class="thumbVideo" alt="Thumbnail video YouTube" loading="lazy" onerror="this.style.display='none'">
-          <div class="play-ic"><i class="fa-solid fa-play"></i></div>
-        </div>
-        <div class="video-info">
-          <div class="v-title">Like video này để tiếp tục vào web</div>
-          <div class="v-sub videoShort"></div>
-        </div>
-      </div>
-      <div class="sub-gate-actions">
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-youtube" id="sub1Btn" data-link="subChannel1"><i class="fa-solid fa-thumbs-up"></i> Mở video & Like</a>
-        <button type="button" class="btn-confirm" id="sub1Confirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Like</button>
-      </div>
-      <div class="btn-confirm-note" id="sub1Note"></div>
-    </div>
-
-    <!-- BƯỚC 2: SUB KÊNH -->
-    <div class="gate-step" id="gateStep2">
       <div class="sub-gate-icon"><i class="fa-solid fa-bell"></i></div>
-      <h2>Bước 2/3: Sub kênh</h2>
-      <p class="sub-gate-sub">Bấm nút đỏ bên dưới rồi <b>sub kênh</b>.</p>
+      <h2>Bước 1/1: Sub kênh</h2>
+      <p class="sub-gate-sub">Mở kênh và sub rồi bấm xác nhận.</p>
       <div class="video-card">
         <div class="video-thumb icon-only"><i class="fa-brands fa-youtube"></i></div>
         <div class="video-info">
-          <div class="v-title">Sub kênh này để tiếp tục vào web</div>
+          <div class="v-title">Sub kênh để tiếp tục vào web</div>
           <div class="v-sub">youtube.com/@sikemodz</div>
         </div>
       </div>
       <div class="sub-gate-actions">
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-youtube" id="sub2Btn" data-link="subChannel2"><i class="fa-solid fa-bell"></i> Mở kênh & Sub</a>
-        <button type="button" class="btn-confirm" id="sub2Confirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Sub</button>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-youtube" id="subBtn" data-link="subChannel2"><i class="fa-brands fa-youtube"></i> Mở kênh &amp; Sub</a>
+        <button type="button" class="btn-confirm" id="subConfirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Sub</button>
       </div>
-      <div class="btn-confirm-note" id="sub2Note"></div>
-    </div>
-
-    <!-- BƯỚC 3: COMMENT VIDEO -->
-    <div class="gate-step" id="gateStep3">
-      <div class="sub-gate-icon"><i class="fa-solid fa-comment"></i></div>
-      <h2>Bước 3/3: Comment video</h2>
-      <p class="sub-gate-sub">Bấm nút đỏ bên dưới rồi <b>comment video</b>.</p>
-      <div class="video-card">
-        <div class="video-thumb">
-          <img class="thumbVideo" alt="Thumbnail video YouTube" loading="lazy" onerror="this.style.display='none'">
-          <div class="play-ic"><i class="fa-solid fa-play"></i></div>
-        </div>
-        <div class="video-info">
-          <div class="v-title">Comment video này để tiếp tục vào web</div>
-          <div class="v-sub videoShort"></div>
-        </div>
-      </div>
-      <div class="sub-gate-actions">
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-youtube" id="sub3Btn" data-link="subChannel3"><i class="fa-solid fa-comment"></i> Mở video & Comment</a>
-        <button type="button" class="btn-confirm" id="sub3Confirm"><i class="fa-solid fa-circle-check"></i> Tôi đã Comment</button>
-      </div>
-      <div class="btn-confirm-note" id="sub3Note"></div>
+      <div class="btn-confirm-note" id="subNote"></div>
     </div>
   </div>
 </div>
@@ -604,8 +582,9 @@ button,.gbtn,.btn-download,.modal-download-btn,.modal-close,.copy-btn,.btn-youtu
 </div>
 
 <script>
-/* ====== CẤU HÌNH API JSONBIN ====== */
-const BIN_URL = "https://api.jsonbin.io/v3/b/6b23ecce1b791d55a1faa304";
+/* ====== DỮ LIỆU NHÚNG SẴN ====== */
+/* Dữ liệu bài viết được nhúng trực tiếp vào web; không cần gọi API ngoài. */
+const EMBEDDED_DATA = {"categories":["FreeFire"],"posts":[{"id":1798424386390,"categories":["FreeFire"],"category":"FreeFire","title":"Data \u0110\u1ecbnh V\u1ecb V\u0169 Kh\u00ed FFVN","desc":"\u2022 C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\n\u2022 Link t\u1ea3i: https://linkfree.click/s/data-dinh-vi-vu-khi-ffvnz1u1avkmy8pou55\n\n\u2022 S\u1eed D\u1ee5ng FFVN","redirectLink":"https://linkfree.click/s/data-dinh-vi-vu-khi-ffvnz1u1avkmy8pou55","image":""},{"id":1798424386389,"categories":["FreeFire"],"category":"FreeFire","title":"Update Data Regedit V3 Dang Tay Antiban","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: https://linkfree.click/s/update-data-regedit-v3-dang-tay-antibanz1u1avkmy6nelof\n\nS\u1eed D\u1ee5ng FF Vi\u1ec7t Nam","redirectLink":"https://linkfree.click/s/update-data-regedit-v3-dang-tay-antibanz1u1avkmy6nelof","image":""},{"id":1798338142535,"categories":["FreeFire"],"category":"FreeFire","title":"DATA XUY\u00caN MAP \u0110\u1ea2O TH\u1ebe K\u1ef6","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: \n\u2022 Ch\u00ednh (Nhanh): https://linkfree.click/s/data-xuyen-map-dao-the-kyz1u1avkmy582ntg\n\u2022 Ph\u1ee5: Ch\u01b0a C\u00f3","redirectLink":"","image":""},{"id":1798337964918,"categories":["FreeFire"],"category":"FreeFire","title":"DATA XUY\u00caN MAP \u0110\u1ea2O THI\u00caN \u0110\u01af\u1edcNG","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: \n\u2022 Ch\u00ednh (V\u01b0\u1ee3t Nhanh): https://linkfree.click/s/data-xuyen-map-dao-thien-duongz1u1avkmy57wuw8\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3","redirectLink":"","image":""},{"id":1797934758707,"categories":["FreeFire"],"category":"FreeFire","title":"HEHE VIP PING V1.0 CRACK NO KEY","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink t\u1ea3i: \n\n\u2022 Ch\u00ednh: https://linkfree.click/s/hehe-vip-ping-crack-no-keyz1u1b49mxyjvwcm\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3","redirectLink":"","image":""},{"id":1797738234170,"categories":["FreeFire"],"category":"FreeFire","title":"Update Menu Multi App Aimbot","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\n\u2022Link t\u1ea3i: \n\n\u2022 Ch\u00ednh: https://linkfree.click/s/menu-multi-app-aimbot-antibanz1u1e6rmxvsl27y\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3\n\n\u2022C\u00e1ch c\u00e0i: Add FFvn V\u00e0o Multi App","redirectLink":"","image":""},{"id":1797575177279,"categories":["FreeFire"],"category":"FreeFire","title":"Menu Multi App X Crg Esp Crack","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink t\u1ea3i:\n\n\u2022 Ch\u00ednh: https://linkfree.click/s/menu-multi-app-x-crg-esp-crackz1u1e6rmxvt0udr\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3\n\u2022 Add FFvn v\u00e0o Multi App \n\u2022 Ramdom key\n* L\u01b0u \u00fd: n\u1ebfu b\u1ecb m\u00f9 kh\u00f4ng \u0111\u1ecdc 2 d\u00f2ng tr\u00ean th\u00ec \u0111\u1eebng c\u00f3 qua k\u00eanh tao s\u1ee7a nh\u00e9","redirectLink":"","image":""}]};
 
 /* ====== THỜI GIAN ====== */
 const GATE_TTL_MS = 10 * 60 * 1000;     // Nhớ đã qua cổng trong 10 phút
@@ -614,14 +593,9 @@ const GATE_TTL_MS = 10 * 60 * 1000;     // Nhớ đã qua cổng trong 10 phút
    TẤT CẢ LINK NẰM Ở ĐÂY — sửa link chỉ cần sửa trong khối này
    ===================================================================== */
 const LINKS = {
-  // Bước 1: like video
-  subChannel1: "https://youtu.be/RWpHW8lJWFc?si=82baZ30tzgZHyz1E",
 
   // Bước 2: sub kênh
   subChannel2: "https://www.youtube.com/@sikemodz",
-
-  // Bước 3: comment video (dùng chung link video bước Like)
-  subChannel3: "https://youtu.be/RWpHW8lJWFc?si=82baZ30tzgZHyz1E",
 
   // Telegram / Zalo
   telegram:   "https://t.me/SIKEMODFF",
@@ -643,18 +617,7 @@ document.querySelectorAll("[data-link]").forEach(a => {
   if(url) a.href = url;
 });
 
-function extractYouTubeId(url){
-  const m = String(url || "").match(/(?:youtu\.be\/|v=|\/shorts\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : "CAknYzBwBEY";
-}
-const VIDEO_ID = extractYouTubeId(LINKS.subChannel1);
-document.querySelectorAll(".thumbVideo").forEach(img => {
-  img.src = "https://i.ytimg.com/vi/" + VIDEO_ID + "/hqdefault.jpg";
-});
-document.querySelectorAll(".videoShort").forEach(el => {
-  el.textContent = "youtu.be/" + VIDEO_ID;
-});
-
+const THUMB_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22180%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23111827%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2290%22%20r%3D%2238%22%20fill%3D%22%23ef4444%22%2F%3E%3Cpath%20d%3D%22M150%2068l38%2022-38%2022z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E";
 const postsContainer = $("postsContainer");
 const categoryBar = $("categoryBar");
 const modalOverlay = $("downloadModal");
@@ -666,8 +629,6 @@ const searchClear = $("searchClear");
 const postCount = $("postCount");
 const refreshBtn = $("refreshBtn");
 const subGate = $("subGate");
-const stepDots = [$("stepDot1"), $("stepDot2"), $("stepDot3")];
-const gateSteps = [$("gateStep1"), $("gateStep2"), $("gateStep3")];
 
 /* ===== TOAST ===== */
 let toastTimer = null;
@@ -682,155 +643,69 @@ function showToast(msg, isError = false){
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-/* ===== CỔNG CHẶN (3 BƯỚC) ===== */
-const KEY = { tasks: "tasksPass_v13" };
-const gateMem = {};
+/* ===== CỔNG CHẶN 1 BƯỚC: SUB KÊNH ===== */
+const GATE_KEY = "subGatePass_v14";
+const SUB_DELAY_MS = 3000;
+const QUICK_MESSAGE = 'Bạn thực hiện thao tác quá nhanh, vui lòng thực hiện lại "chậm hơn".';
+
+const subBtn = $("subBtn");
+const subConfirm = $("subConfirm");
+const subNote = $("subNote");
+
+let subStartedAt = 0;
+let gateMemory = 0;
+
 function gateGet(key){
-  let exp = gateMem[key] || 0;
+  let exp = gateMemory;
   try{ exp = Math.max(exp, parseInt(localStorage.getItem(key), 10) || 0); }catch(e){}
   return exp > Date.now();
 }
+
 function gateSet(key){
   const exp = Date.now() + GATE_TTL_MS;
-  gateMem[key] = exp;
+  gateMemory = exp;
   try{ localStorage.setItem(key, String(exp)); }catch(e){}
 }
 
-const TASKS = ["sub1", "sub2", "sub3"];
-const TASK_NEED = 3 * 1000;
-const taskDone = { sub1: false, sub2: false, sub3: false };
-const taskState = {
-  sub1: { started: false, accum: 0, hiddenSince: 0 },
-  sub2: { started: false, accum: 0, hiddenSince: 0 },
-  sub3: { started: false, accum: 0, hiddenSince: 0 }
-};
-
-function taskElapsed(k){
-  const s = taskState[k];
-  if(!s.started) return 0;
-  return s.accum + (s.hiddenSince ? Date.now() - s.hiddenSince : 0);
-}
-function taskStart(k){
-  const s = taskState[k];
-  if(s.started) return;
-  s.started = true;
-  s.hiddenSince = document.visibilityState === "hidden" ? Date.now() : 0;
-  saveState();
+function startSubTimer(){
+  // Chỉ ghi mốc thời gian, không hiển thị đồng hồ hay số giây.
+  subStartedAt = Date.now();
+  subNote.textContent = "";
+  subNote.classList.remove("warn-note", "shake");
 }
 
-const STATE_KEY = "tasksState_v13";
-function saveState(){
-  try{ sessionStorage.setItem(STATE_KEY, JSON.stringify({ done: taskDone, st: taskState })); }catch(e){}
-}
-function loadState(){
-  try{
-    const saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
-    if(!saved) return;
-    TASKS.forEach(k => {
-      taskDone[k] = !!(saved.done && saved.done[k]);
-      const st = saved.st && saved.st[k];
-      if(!st) return;
-      const s = taskState[k];
-      s.started = !!st.started;
-      s.accum = Number(st.accum) || 0;
-      s.hiddenSince = Number(st.hiddenSince) || 0;
-      if(s.hiddenSince){
-        s.accum += Date.now() - s.hiddenSince;
-        s.hiddenSince = document.visibilityState === "hidden" ? Date.now() : 0;
-      }
-    });
-  }catch(e){}
-}
-function clearState(){
-  TASKS.forEach(k => {
-    taskDone[k] = false;
-    taskState[k] = { started: false, accum: 0, hiddenSince: 0 };
-  });
-  try{ sessionStorage.removeItem(STATE_KEY); }catch(e){}
+function resetSubTimer(){
+  subStartedAt = 0;
 }
 
-document.addEventListener("visibilitychange", () => {
-  const hidden = document.visibilityState === "hidden";
-  TASKS.forEach(k => {
-    const s = taskState[k];
-    if(!s.started) return;
-    if(hidden){
-      if(!s.hiddenSince) s.hiddenSince = Date.now();
-    } else if(s.hiddenSince){
-      s.accum += Date.now() - s.hiddenSince;
-      s.hiddenSince = 0;
-    }
-  });
-  saveState();
-});
-loadState();
-
-function showStep(n){
-  gateSteps.forEach((el, i) => el.classList.toggle("active", i === n - 1));
-}
-function setDots(current){
-  stepDots.forEach((dot, i) => {
-    const n = i + 1;
-    dot.classList.remove("active", "done");
-    if(n < current) dot.classList.add("done");
-    else if(n === current) dot.classList.add("active");
-  });
-  TASKS.forEach((k, i) => { if(taskDone[k]) stepDots[i].classList.add("done"); });
-}
-function renderCurrentStep(){
-  const k = TASKS.find(t => !taskDone[t]);
-  const n = k ? TASKS.indexOf(k) + 1 : TASKS.length;
-  showStep(n);
-  setDots(n);
+function confirmSub(){
+  const elapsed = subStartedAt ? Date.now() - subStartedAt : 0;
+  if(elapsed < SUB_DELAY_MS){
+    resetSubTimer();
+    subNote.textContent = QUICK_MESSAGE;
+    subNote.classList.add("warn-note", "shake");
+    setTimeout(() => subNote.classList.remove("shake"), 400);
+    return;
+  }
+  subStartedAt = 0;
+  gateSet(GATE_KEY);
+  subGate.classList.remove("active");
+  document.body.style.overflow = "";
+  showToast("Đã mở khóa thành công!");
 }
 
-const UNDONE_MSG = {
-  sub1: "Chưa like video, hãy quay lại like video rồi bấm lại nhé.",
-  sub2: "Chưa sub kênh, hãy quay lại sub kênh rồi bấm lại nhé.",
-  sub3: "Chưa comment video, hãy quay lại comment video rồi bấm lại nhé."
-};
-const TASK_ELS = {
-  sub1: { btn: $("sub1Btn"), confirm: $("sub1Confirm"), note: $("sub1Note") },
-  sub2: { btn: $("sub2Btn"), confirm: $("sub2Confirm"), note: $("sub2Note") },
-  sub3: { btn: $("sub3Btn"), confirm: $("sub3Confirm"), note: $("sub3Note") }
-};
-TASKS.forEach(k => {
-  const { btn, confirm, note } = TASK_ELS[k];
-  btn.addEventListener("click", () => taskStart(k));
-  confirm.addEventListener("click", () => {
-    if(taskElapsed(k) < TASK_NEED){
-      taskState[k] = { started: false, accum: 0, hiddenSince: 0 };
-      saveState();
-      note.innerHTML = '<i class="fa-solid fa-triangle-exclamation warn-note"></i> ' + UNDONE_MSG[k];
-      note.classList.add("shake");
-      setTimeout(() => note.classList.remove("shake"), 400);
-      if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
-      return;
-    }
-    note.textContent = "";
-    taskDone[k] = true;
-    saveState();
-    if(TASKS.every(t => taskDone[t])){
-      gateSet(KEY.tasks);
-      subGate.classList.remove("active");
-      document.body.style.overflow = "";
-      showToast("Đã mở khóa thành công!");
-      return;
-    }
-    renderCurrentStep();
-  });
-});
+subBtn.addEventListener("click", startSubTimer);
+subConfirm.addEventListener("click", confirmSub);
 
 function gateCheck(){
-  if(gateGet(KEY.tasks)){
+  if(gateGet(GATE_KEY)){
     subGate.classList.remove("active");
     document.body.style.overflow = "";
     return;
   }
-  if(TASKS.every(k => taskDone[k])) clearState();
   subGate.classList.add("active");
   document.body.style.overflow = "hidden";
-  renderCurrentStep();
+  resetSubTimer();
 }
 
 /* ===== TIỆN ÍCH ===== */
@@ -921,55 +796,23 @@ function renderSkeletons(){
     </div>`).join("")}</div>`;
 }
 
-/* Ưu tiên posts.json cạnh index.html; nếu không có/rỗng thì dùng JSONBin làm dự phòng */
-async function loadPostsSource(){
-  try{
-    const r = await fetch("posts.json?t=" + Date.now(), { cache: "no-store" });
-    if(r.ok){
-      const j = await r.json();
-      const n = Array.isArray(j) ? j.length : (j && Array.isArray(j.posts) ? j.posts.length : 0);
-      if(n > 0) return j;
-    }
-  }catch(e){ console.warn("Không đọc được posts.json, chuyển sang JSONBin", e); }
-  const r2 = await fetch(BIN_URL, { headers: { "X-Bin-Meta": "false" }, cache: "no-store" });
-  if(!r2.ok) throw new Error("Server trả mã " + r2.status);
-  return await r2.json();
-}
-
-async function fetchPosts(isManual = false){
-  renderSkeletons();
-  if(isManual) refreshBtn.classList.add("spinning");
-  try{
-    const data = await loadPostsSource();
-    if(Array.isArray(data)){
-      posts = data;
-      customCategories = [];
-    } else if(data && typeof data === "object"){
-      posts = Array.isArray(data.posts) ? data.posts : [];
-      customCategories = Array.isArray(data.categories)
-        ? data.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác")
-        : [];
-    } else {
-      posts = [];
-      customCategories = [];
-    }
-    renderPosts();
-    if(isManual) showToast("Đã cập nhật danh sách mới nhất");
-  }catch(e){
-    console.error("fetchPosts lỗi:", e);
-    postCount.textContent = "Lỗi tải";
-    categoryBar.innerHTML = "";
-    postsContainer.innerHTML = `
-      <div class="empty-state">
-        <i class="fa-solid fa-cloud-exclamation"></i>
-        <h3>Không thể tải dữ liệu</h3>
-        <p>${escapeHtml(e.message)}. Vui lòng kiểm tra kết nối và thử lại.</p>
-        <button type="button" class="btn-download" id="retryFetchBtn"><i class="fa-solid fa-rotate-right"></i> Thử lại</button>
-      </div>`;
-    $("retryFetchBtn").addEventListener("click", () => fetchPosts(true));
-  }finally{
-    refreshBtn.classList.remove("spinning");
+function fetchPosts(isManual = false){
+  // Render trực tiếp từ dữ liệu nhúng, không fetch, không skeleton, không lỗi tải API.
+  const data = EMBEDDED_DATA;
+  if(Array.isArray(data)){
+    posts = data;
+    customCategories = [];
+  } else if(data && typeof data === "object"){
+    posts = Array.isArray(data.posts) ? data.posts : [];
+    customCategories = Array.isArray(data.categories)
+      ? data.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác")
+      : [];
+  } else {
+    posts = [];
+    customCategories = [];
   }
+  renderPosts();
+  if(isManual) showToast("Đã cập nhật danh sách mới nhất");
 }
 
 function renderCategoryBar(){
@@ -1043,7 +886,7 @@ function renderCardHtml(p){
           <span class="post-id">#${escapeHtml(idStr.slice(-6))}</span>
         </div>
       </div>
-      ${p.image ? `<img src="${escapeHtml(p.image)}" class="post-image" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
+      ${p.image ? `<img src="${THUMB_PLACEHOLDER}" class="post-image" alt="${escapeHtml(p.title)}">` : ""}
       <div class="post-meta">
         <button type="button" class="btn-download" data-open-id="${escapeHtml(idStr)}">
           <i class="fa-solid fa-download"></i> Tải xuống
@@ -1204,5 +1047,6 @@ document.addEventListener("DOMContentLoaded", () => {
   modalOverlay.addEventListener("click", e => { if(e.target === modalOverlay) closeModal(); });
 });
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
