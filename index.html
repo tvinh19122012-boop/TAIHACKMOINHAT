@@ -157,6 +157,12 @@ button:active,.gbtn:active,.modal-download-btn:active,.btn-youtube:active{transf
 .orbs canvas{display:block;width:100%;height:100%}
 .drop{position:fixed;z-index:100001;width:20px;height:20px;margin:-10px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 14px rgba(90,200,255,.9),inset 0 0 9px rgba(255,120,220,.8);animation:drop .65s ease-out forwards}
 @keyframes drop{to{transform:scale(7);opacity:0}}
+.skel{height:16px;border-radius:8px;background:var(--line);animation:skel 1.2s ease-in-out infinite}
+.skel-title{flex:1}
+.skel-btn{width:124px;height:40px;flex:none}
+@keyframes skel{50%{opacity:.35}}
+.btn-refresh:disabled{opacity:.5;cursor:wait}
+@media (max-width:600px){.skel-title{flex:0 0 70%}.skel-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -269,9 +275,10 @@ button:active,.gbtn:active,.modal-download-btn:active,.btn-youtube:active{transf
 </div>
 
 <script>
-/* ====== DỮ LIỆU NHÚNG SẴN ====== */
-/* Dữ liệu bài viết được nhúng trực tiếp vào web; không cần gọi API ngoài. */
-const EMBEDDED_DATA = {"categories":["FreeFire"],"posts":[{"id":1798778189309,"categories":["FreeFire"],"category":"FreeFire","title":"FAKE LAG DAVISK MOD NO KEY","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink t\u1ea3i: https://linkfree.click/s/fake-lag-davisk-modz1u18zomychxycw\n\nD\u00f9ng FFvn nha\nH\u1ea1n ch\u1ebf teleport s\u1ebd anti nha","redirectLink":"https://linkfree.click/s/fake-lag-davisk-modz1u18zomychxycw","image":""},{"id":1798424386390,"categories":["FreeFire"],"category":"FreeFire","title":"Data \u0110\u1ecbnh V\u1ecb V\u0169 Kh\u00ed FFVN","desc":"\u2022 C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\n\u2022 Link t\u1ea3i: https://linkfree.click/s/data-dinh-vi-vu-khi-ffvnz1u1avkmy8pou55\n\n\u2022 S\u1eed D\u1ee5ng FFVN","redirectLink":"https://linkfree.click/s/data-dinh-vi-vu-khi-ffvnz1u1avkmy8pou55","image":""},{"id":1798424386389,"categories":["FreeFire"],"category":"FreeFire","title":"Update Data Regedit V3 Dang Tay Antiban","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: https://linkfree.click/s/update-data-regedit-v3-dang-tay-antibanz1u1avkmy6nelof\n\nS\u1eed D\u1ee5ng FF Vi\u1ec7t Nam","redirectLink":"https://linkfree.click/s/update-data-regedit-v3-dang-tay-antibanz1u1avkmy6nelof","image":""},{"id":1798338142535,"categories":["FreeFire"],"category":"FreeFire","title":"DATA XUY\u00caN MAP \u0110\u1ea2O TH\u1ebe K\u1ef6","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: \n\u2022 Ch\u00ednh (Nhanh): https://linkfree.click/s/data-xuyen-map-dao-the-kyz1u1avkmy582ntg\n\u2022 Ph\u1ee5: Ch\u01b0a C\u00f3","redirectLink":"","image":""},{"id":1798337964918,"categories":["FreeFire"],"category":"FreeFire","title":"DATA XUY\u00caN MAP \u0110\u1ea2O THI\u00caN \u0110\u01af\u1edcNG","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink T\u1ea3i: \n\u2022 Ch\u00ednh (V\u01b0\u1ee3t Nhanh): https://linkfree.click/s/data-xuyen-map-dao-thien-duongz1u1avkmy57wuw8\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3","redirectLink":"","image":""},{"id":1797934758707,"categories":["FreeFire"],"category":"FreeFire","title":"HEHE VIP PING V1.0 CRACK NO KEY","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink t\u1ea3i: \n\n\u2022 Ch\u00ednh: https://linkfree.click/s/hehe-vip-ping-crack-no-keyz1u1b49mxyjvwcm\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3","redirectLink":"","image":""},{"id":1797738234170,"categories":["FreeFire"],"category":"FreeFire","title":"Update Menu Multi App Aimbot","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\n\u2022Link t\u1ea3i: \n\n\u2022 Ch\u00ednh: https://linkfree.click/s/menu-multi-app-aimbot-antibanz1u1e6rmxvsl27y\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3\n\n\u2022C\u00e1ch c\u00e0i: Add FFvn V\u00e0o Multi App","redirectLink":"","image":""},{"id":1797575177279,"categories":["FreeFire"],"category":"FreeFire","title":"Menu Multi App X Crg Esp Crack","desc":"C\u00e1ch V\u01b0\u1ee3t Link (B\u1eaft Bu\u1ed9c Xem): https://www.youtube.com/shorts/XVziu7Pt7kE?si=Lg6BvnNXTBOxd94b\n\nLink t\u1ea3i:\n\n\u2022 Ch\u00ednh: https://linkfree.click/s/menu-multi-app-x-crg-esp-crackz1u1e6rmxvt0udr\n\n\u2022 Ph\u1ee5: Ch\u01b0a c\u00f3\n\u2022 Add FFvn v\u00e0o Multi App \n\u2022 Ramdom key\n* L\u01b0u \u00fd: n\u1ebfu b\u1ecb m\u00f9 kh\u00f4ng \u0111\u1ecdc 2 d\u00f2ng tr\u00ean th\u00ec \u0111\u1eebng c\u00f3 qua k\u00eanh tao s\u1ee7a nh\u00e9","redirectLink":"","image":""}]};
+/* ====== API BÀI VIẾT ====== */
+const API_URL = "https://api.jsonbin.io/v3/b/6b23ecce1b791d55a1faa304";
+const API_KEY = "";            // Access Key chỉ có quyền Read. Bin public thì để trống. KHÔNG dán Master Key.
+const API_TIMEOUT_MS = 10000;  // Quá thời gian này thì báo lỗi tải
 
 /* ====== THỜI GIAN ====== */
 const GATE_TTL_MS = 10 * 60 * 1000;     // Nhớ đã qua cổng trong 10 phút
@@ -491,6 +498,8 @@ function formatDesc(text){
 
 /* ===== PHÂN MỤC (KHÔNG CÓ "KHÁC" — CHỈ HIỆN BÀI ĐÃ THÊM VÀO MỤC) ===== */
 let posts = [];
+let loaded = false;   // đã tải được dữ liệu ít nhất 1 lần
+let loading = false;
 let customCategories = [];
 let searchQuery = "";
 let activeCategory = "ALL";
@@ -535,28 +544,57 @@ function renderSkeletons(){
   postsContainer.innerHTML = `<div class="posts-grid">${Array.from({ length: 4 }, () => `
     <div class="post-card glass skeleton-card">
       <div class="skel skel-title"></div>
-      <div class="skel skel-img"></div>
       <div class="skel skel-btn"></div>
     </div>`).join("")}</div>`;
 }
 
-function fetchPosts(isManual = false){
-  // Render trực tiếp từ dữ liệu nhúng, không fetch, không skeleton, không lỗi tải API.
-  const data = EMBEDDED_DATA;
-  if(Array.isArray(data)){
-    posts = data;
-    customCategories = [];
-  } else if(data && typeof data === "object"){
-    posts = Array.isArray(data.posts) ? data.posts : [];
-    customCategories = Array.isArray(data.categories)
-      ? data.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác")
-      : [];
-  } else {
-    posts = [];
-    customCategories = [];
+function applyData(data){
+  const list = Array.isArray(data) ? data : data && data.posts;
+  if(!Array.isArray(list)) throw new Error("Dữ liệu API sai định dạng");
+  posts = list;
+  customCategories = Array.isArray(data.categories)
+    ? [...new Set(data.categories.map(c => String(c || "").trim()).filter(c => c && c.toLowerCase() !== "khác"))]
+    : [];
+}
+
+function renderLoadError(err){
+  const code = /^HTTP \d+$/.test(err.message) ? ` (${err.message})` : "";
+  postCount.textContent = "Lỗi tải";
+  categoryBar.innerHTML = "";
+  postsContainer.innerHTML = `
+    <div class="empty-state">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Không tải được bài viết</h3>
+      <p>Kiểm tra mạng rồi bấm "Làm mới" để thử lại.${code}</p>
+    </div>`;
+}
+
+async function fetchPosts(isManual = false){
+  if(loading) return;
+  loading = true;
+  refreshBtn.disabled = true;
+  if(!loaded) renderSkeletons();
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
+  try{
+    const headers = { "X-Bin-Meta": "false" };
+    if(API_KEY) headers["X-Access-Key"] = API_KEY;
+    const res = await fetch(API_URL, { headers, cache: "no-store", signal: ctrl.signal });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    applyData(await res.json());
+    loaded = true;
+    renderPosts();
+    if(isManual) showToast("Đã cập nhật danh sách mới nhất");
+  }catch(err){
+    console.error("Lỗi tải bài viết:", err);
+    if(loaded) showToast("Không tải được dữ liệu mới, hãy thử lại.", true);
+    else renderLoadError(err);
+  }finally{
+    clearTimeout(timer);
+    loading = false;
+    refreshBtn.disabled = false;
   }
-  renderPosts();
-  if(isManual) showToast("Đã cập nhật danh sách mới nhất");
 }
 
 function renderCategoryBar(){
@@ -640,6 +678,7 @@ function renderCardHtml(p){
 }
 
 function renderPosts(){
+  if(!loaded) return; // đang tải hoặc lỗi: giữ nguyên khung hiện tại
   renderCategoryBar();
   const categorizedTotal = posts.filter(p => getPostCategories(p).length > 0).length;
   const list = getFilteredPosts();
