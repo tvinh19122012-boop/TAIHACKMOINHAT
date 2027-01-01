@@ -183,6 +183,30 @@ body{background:#160d20}
 .sub-gate,.modal-overlay{z-index:9999}
 @media(prefers-reduced-motion:reduce){.ny-sparkles{animation:none}}
 
+
+/* ===== SIKE AI CHAT • NEW YEAR 2027 ===== */
+.ai-fab{position:fixed;right:18px;bottom:20px;z-index:12000;width:58px;height:58px;border:1px solid rgba(255,220,145,.65);border-radius:50%;background:linear-gradient(145deg,#a51f39,#e4ad48);color:#fff8e8;font-size:23px;box-shadow:0 8px 28px #0007,0 0 22px #d49a3266;cursor:pointer;animation:aiPulse 2.5s ease-in-out infinite}
+@keyframes aiPulse{50%{box-shadow:0 8px 28px #0007,0 0 30px #f2bd5988}}
+.ai-panel{position:fixed;right:18px;bottom:90px;z-index:12001;width:min(390px,calc(100vw - 24px));height:min(610px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,210,125,.45);border-radius:20px;background:linear-gradient(155deg,#21101c 0%,#160d20 70%,#29121b);color:#fff1d2;box-shadow:0 24px 70px #000a,0 0 32px #d49a3233;backdrop-filter:blur(18px)}
+.ai-panel.open{display:flex;animation:aiPop .22s ease-out}
+.ai-panel,.ai-panel *{pointer-events:auto}
+.ai-panel{touch-action:pan-y}
+.ai-compose,.ai-compose-row,.ai-input,.ai-send{position:relative;z-index:2;touch-action:manipulation}
+.ai-input{user-select:text;-webkit-user-select:text;pointer-events:auto}
+.ai-send{cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+@keyframes aiPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.ai-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid #f2bd5933;background:linear-gradient(110deg,#6f182b88,#b77b2533)}
+.ai-avatar{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:13px;background:linear-gradient(145deg,#a51f39,#e4ad48);color:white;font-size:18px}
+.ai-head-main{flex:1;min-width:0}.ai-head-title{font-weight:800;font-size:14px}.ai-head-sub{font-size:10px;color:#e7c99d}.ai-head-btn{width:32px;height:32px;border:1px solid #f2bd5944;border-radius:9px;background:#ffffff0b;color:#ffe9bd}
+.ai-tools{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #f2bd5922}.ai-tools button{padding:5px 9px;border:1px solid #f2bd5944;border-radius:8px;background:#ffffff09;color:#f5d59c;font-size:11px}
+.ai-messages{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ai-msg{max-width:88%;padding:10px 12px;border:1px solid #f2bd5928;border-radius:13px;background:#ffffff0d;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#762239,#8e5b28);border-color:#f2bd5955;color:#fff8e8}.ai-msg.bot{align-self:flex-start}.ai-msg.error{border-color:#ff777766;color:#ffb6b6}.ai-typing{color:#e7c99d;font-style:italic;font-size:12px;padding:4px 8px}
+.ai-compose{padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #f2bd5933;background:#160d20}.ai-compose-row{display:flex;align-items:flex-end;gap:7px}.ai-input{flex:1;min-width:0;max-height:110px;resize:none;padding:10px 11px;border:1px solid #f2bd5944;border-radius:12px;background:#ffffff0c;color:#fff1d2;font:13px inherit;outline:none}.ai-input::placeholder{color:#c6a77e}.ai-send{width:42px;height:42px;flex:none;border:0;border-radius:12px;background:linear-gradient(145deg,#b77b25,#f0c66e);color:#241407;font-size:16px}.ai-send:disabled{opacity:.5;cursor:wait}.ai-hint{margin-top:6px;color:#bda27f;font-size:9px;text-align:center}
+.ai-settings{display:none;padding:12px;border-bottom:1px solid #f2bd5933;background:#28131e}.ai-settings.show{display:block}.ai-settings label{display:block;margin-bottom:5px;font-size:11px;color:#f2d8ac}.ai-key-row{display:flex;gap:6px}.ai-key-input{flex:1;min-width:0;padding:8px;border:1px solid #f2bd5944;border-radius:8px;background:#ffffff0c;color:#fff1d2;font-size:12px}.ai-save{padding:7px 10px;border:0;border-radius:8px;background:#d49a32;color:#211306;font-size:11px;font-weight:700}.ai-settings small{display:block;margin-top:6px;color:#c6a77e;font-size:10px;line-height:1.4}
+.ai-tools .ai-tool-btn{padding:5px 9px;border:1px solid #f2bd5944;border-radius:8px;background:#ffffff09;color:#f5d59c;font-size:11px}
+.ai-file-input{display:none}.ai-attachments{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 7px}.ai-file-chip{font-size:10px;color:#f6d9a8;border:1px solid #f2bd5944;border-radius:7px;padding:4px 7px;background:#ffffff0b}
+@media(max-width:480px){.ai-panel{right:8px;bottom:78px;width:calc(100vw - 16px);height:min(620px,calc(100dvh - 96px))}.ai-fab{right:13px;bottom:13px;width:54px;height:54px}}
+
 </style>
 </head>
 <body>
@@ -277,6 +301,25 @@ body{background:#160d20}
 </main>
 <footer class="footer">Download Hub — kho chia sẻ link tải</footer>
 
+
+
+
+<!-- SIKE AI CHAT -->
+<button class="ai-fab" id="aiFab" type="button" aria-label="Mở chat AI" title="Chat với SIKE AI">✦</button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-label="SIKE AI Chat" aria-modal="false">
+  <header class="ai-head">
+    <div class="ai-avatar">✦</div>
+    <div class="ai-head-main"><div class="ai-head-title">SIKE AI <span style="color:#f2bd59">✧</span></div><div class="ai-head-sub">Trợ lý AI của SIKE MOD</div></div>
+    <button class="ai-head-btn" id="aiClear" type="button" title="Xóa hội thoại" aria-label="Xóa hội thoại">⌫</button>
+    <button class="ai-head-btn" id="aiClose" type="button" title="Đóng" aria-label="Đóng chat">✕</button>
+  </header>
+  <div class="ai-tools"><span class="ai-key-status">✦ SIKE AI đang sẵn sàng</span><button class="ai-tool-btn" type="button" id="aiAttachBtn">＋ Tệp</button><button class="ai-tool-btn" type="button" id="aiNewChat">＋ Chat mới</button></div>
+  <input class="ai-file-input" id="aiFileInput" type="file" multiple accept=".txt,.md,.csv,.json,.html,.js,.css,.xml,.pdf,.png,.jpg,.jpeg,.webp,.gif">
+  <div class="ai-attachments" id="aiAttachments" aria-live="polite"></div>
+  <div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-msg bot">Xin chào! Tao là SIKE AI. Mày có thể nhắn tin hoặc đính kèm tệp để bắt đầu.</div></div>
+<form class="ai-compose" id="aiForm"><div class="ai-compose-row"><textarea class="ai-input" id="aiInput" rows="1" placeholder="Nhắn gì đó cho SIKE AI..." maxlength="6000" aria-label="Tin nhắn"></textarea><button class="ai-send" id="aiSend" type="submit" aria-label="Gửi tin nhắn">➤</button></div><div class="ai-hint">SIKE AI · Tệp được gửi cùng câu hỏi</div></form>
+</section>
+
 <!-- MODAL XEM LINK -->
 <div id="downloadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
@@ -364,8 +407,8 @@ function showToast(msg, isError = false){
 
 /* ===== CỔNG CHẶN 2 BƯỚC: SUB KÊNH + LIKE/COMMENT VIDEO ===== */
 const GATE_KEY = "subGatePass_v15";
-const SUB_DELAY_MS = 5000;
-const LIKE_DELAY_MS = 8000;
+const SUB_DELAY_MS = 3000;
+const LIKE_DELAY_MS = 3000;
 const QUICK_MESSAGE = 'Bạn thực hiện thao tác quá nhanh, vui lòng thực hiện lại "chậm hơn".';
 
 const subBtn = $("subBtn");
@@ -396,7 +439,7 @@ function gateSet(key){
 }
 
 function startSubTimer(){
-  // Chỉ ghi mốc thời gian, không hiển thị đồng hồ hay số giây.
+  // Bắt đầu lại đủ 3 giây mỗi lần người dùng mở kênh.
   subStartedAt = Date.now();
   subNote.textContent = "";
   subNote.classList.remove("warn-note", "shake");
@@ -407,6 +450,7 @@ function resetSubTimer(){
 }
 
 function startLikeTimer(){
+  // Bắt đầu lại đủ 3 giây mỗi lần người dùng mở video.
   likeStartedAt = Date.now();
   likeNote.textContent = "";
   likeNote.classList.remove("warn-note", "shake");
@@ -430,12 +474,13 @@ function showLikeStep(){
 function confirmLike(){
   const elapsed = likeStartedAt ? Date.now() - likeStartedAt : 0;
   if(elapsed < LIKE_DELAY_MS){
+    resetLikeTimer();
     likeNote.textContent = QUICK_MESSAGE;
     likeNote.classList.add("warn-note", "shake");
     setTimeout(() => likeNote.classList.remove("shake"), 400);
     return;
   }
-  likeStartedAt = 0;
+  resetLikeTimer();
   gateSet(GATE_KEY);
   subGate.classList.remove("active");
   document.body.style.overflow = "";
@@ -445,12 +490,13 @@ function confirmLike(){
 function confirmSub(){
   const elapsed = subStartedAt ? Date.now() - subStartedAt : 0;
   if(elapsed < SUB_DELAY_MS){
+    resetSubTimer();
     subNote.textContent = QUICK_MESSAGE;
     subNote.classList.add("warn-note", "shake");
     setTimeout(() => subNote.classList.remove("shake"), 400);
     return;
   }
-  subStartedAt = 0;
+  resetSubTimer();
   showLikeStep();
   showToast("Đã qua bước 1! Làm thêm bước Like + Comment nhé.");
 }
@@ -967,5 +1013,89 @@ void main(){
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+
+
+
+
+<script>
+/* ===== SIKE AI CHAT: Gemini 3.1 Flash Lite / Medium ===== */
+(()=>{
+  const $id=id=>document.getElementById(id);
+  const fab=$id('aiFab'), panel=$id('aiPanel'), close=$id('aiClose'), form=$id('aiForm');
+  const messages=$id('aiMessages'), input=$id('aiInput'), send=$id('aiSend');
+  const fileInput=$id('aiFileInput'), attachmentsBox=$id('aiAttachments');
+  const MODEL='gemini-3.1-flash-lite';
+  const GEMINI_API_KEY='AQ.Ab8RN6LnubdpdJrkJMWwkkH7W4TYbcqJ1ALt_ObSrksE2kpe7w'; // API key đang được nhúng theo yêu cầu
+  const API='https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent';
+
+  // ===== SIKE AI PERSONAL INSTRUCTIONS: VIẾT HƯỚNG DẪN RIÊNG CỦA MÀY Ở ĐÂY =====
+  // Nội dung trong SYSTEM_PROMPT được gửi cho Gemini ở mọi lượt chat.
+  // Giữ nguyên dấu ` ở đầu và cuối; chỉ sửa phần văn bản bên trong.
+  const SYSTEM_PROMPT = `Bạn là SIKE AI, trợ lý của Download Hub do SIKE MOD quản lý.
+Luôn tự xưng là SIKE AI. Không tự nhận mình là Gemini hoặc tên model nền.
+Trả lời bằng tiếng Việt tự nhiên, rõ ràng và hữu ích.
+Phân tích các tệp người dùng đính kèm khi được yêu cầu.
+Không bịa thông tin và không giả vờ đã chạy lệnh hoặc truy cập hệ thống.
+Nếu không thể thực hiện một việc, hãy nói rõ giới hạn và hướng dẫn cách làm an toàn.`;
+
+  let history=[], busy=false, selectedFiles=[];
+  const addMessage=(text,role='bot',extra='')=>{const el=document.createElement('div');el.className='ai-msg '+role+(extra?' '+extra:'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;};
+  const open=()=>{panel.classList.add('open');fab.style.display='none';setTimeout(()=>input.focus(),80);};
+  const shut=()=>{panel.classList.remove('open');fab.style.display='block';};
+  fab.addEventListener('click',open); close.addEventListener('click',shut);
+  const reset=()=>{history=[];messages.replaceChildren();addMessage('Cuộc trò chuyện mới đã sẵn sàng. ✨');};
+  $id('aiClear').addEventListener('click',reset); $id('aiNewChat').addEventListener('click',reset);
+
+  const renderFiles=()=>{attachmentsBox.replaceChildren();selectedFiles.forEach((f,i)=>{const chip=document.createElement('span');chip.className='ai-file-chip';chip.textContent='📎 '+f.name+' ×';chip.title='Bấm để bỏ tệp';chip.style.cursor='pointer';chip.addEventListener('click',()=>{selectedFiles.splice(i,1);renderFiles();});attachmentsBox.appendChild(chip);});};
+  $id('aiAttachBtn').addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',()=>{
+    const allowed=['text/plain','text/markdown','text/csv','application/json','text/html','text/javascript','text/css','application/xml','application/pdf','image/png','image/jpeg','image/webp','image/gif'];
+    for(const f of [...fileInput.files]){
+      if(f.size>15*1024*1024){addMessage('Tệp '+f.name+' vượt giới hạn 15 MB.','bot','error');continue;}
+      if(!allowed.includes(f.type) && !/\.(txt|md|csv|json|html|js|css|xml|pdf|png|jpe?g|webp|gif)$/i.test(f.name)){addMessage('Chưa hỗ trợ định dạng '+f.name+'. Dùng PDF, ảnh hoặc tệp văn bản.','bot','error');continue;}
+      selectedFiles.push(f);
+    }
+    renderFiles();fileInput.value='';
+  });
+  const fileToPart=async file=>{
+    const mime=file.type||({'.md':'text/markdown','.csv':'text/csv','.json':'application/json','.js':'text/javascript','.html':'text/html','.css':'text/css','.xml':'application/xml','.pdf':'application/pdf'}[(file.name.match(/\.[^.]+$/)||[''])[0].toLowerCase()]||'text/plain');
+    if(mime.startsWith('text/')||mime==='application/json'||mime==='application/xml'){
+      return {text:'\n\n--- TỆP: '+file.name+' ---\n'+await file.text()+'\n--- HẾT TỆP ---'};
+    }
+    const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+    return {inline_data:{mime_type:mime,data:String(dataUrl).split(',')[1]}};
+  };
+
+  const sendMessage=async(text,files=[])=>{
+    if(busy)return;
+    busy=true;send.disabled=true;addMessage(text+(files.length?'\n📎 '+files.map(f=>f.name).join(', '):''),'user');
+    const typing=addMessage('Đang suy nghĩ…','bot');
+    try{
+      const parts=[{text}];
+      for(const file of files) parts.push(await fileToPart(file));
+      const nextHistory=[...history,{role:'user',parts}];
+      const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM_PROMPT}]},contents:nextHistory,generationConfig:{thinkingConfig:{thinkingLevel:'MEDIUM'},maxOutputTokens:4096}})});
+      const data=await response.json();
+      if(!response.ok){const detail=data?.error?.message||('HTTP '+response.status);throw new Error(detail);}
+      const answer=(data.candidates||[]).flatMap(c=>c.content?.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join('\n').trim();
+      if(!answer)throw new Error('SIKE AI chưa nhận được nội dung trả lời. Thử gửi lại sau.');
+      history=[...nextHistory,{role:'model',parts:[{text:answer}]}];typing.remove();addMessage(answer,'bot');
+    }catch(err){typing.remove();let msg=err.message||'Không rõ nguyên nhân';if(/API_KEY_INVALID|invalid api key|API key not valid/i.test(msg))msg='Google không chấp nhận API key này. Hãy tạo API key Gemini mới trong Google AI Studio rồi thay trong biến GEMINI_API_KEY.';else if(/PERMISSION_DENIED|403/i.test(msg))msg='API key chưa được cấp quyền gọi Gemini API hoặc bị giới hạn theo ứng dụng/referrer.';else if(/NOT_FOUND|404/i.test(msg))msg='Không tìm thấy model hoặc endpoint. Kiểm tra model ID và quyền truy cập API.';else if(/quota|429|RESOURCE_EXHAUSTED/i.test(msg))msg='Đã chạm giới hạn quota API (429). Chờ quota hồi lại rồi thử tiếp.';addMessage('Lỗi kết nối SIKE AI: '+msg,'bot','error');}
+    finally{busy=false;send.disabled=false;input.focus();}
+  };
+  const submitChat=()=>{
+    const text=input.value.trim();
+    if((!text&&!selectedFiles.length)||busy)return;
+    const files=[...selectedFiles];selectedFiles=[];renderFiles();
+    input.value='';input.style.height='auto';
+    sendMessage(text||'Hãy phân tích các tệp đính kèm.',files);
+  };
+  send.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();submitChat();});
+  form.addEventListener('submit',e=>{e.preventDefault();submitChat();});
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px';});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(form.requestSubmit)form.requestSubmit();else sendMessage(input.value.trim(),[]);}});
+
+})();
+</script>
 </body>
 </html>
