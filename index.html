@@ -163,9 +163,30 @@ button:active,.gbtn:active,.modal-download-btn:active,.btn-youtube:active{transf
 @keyframes skel{50%{opacity:.35}}
 .btn-refresh:disabled{opacity:.5;cursor:wait}
 @media (max-width:600px){.skel-title{flex:0 0 70%}.skel-btn{width:100%}}
+
+
+/* ===== NEW YEAR 2027: GOLD / CRIMSON / MIDNIGHT ===== */
+:root{--ac:#d49a32;--on:#211306;--soft:rgba(212,154,50,.18);--g1:#160d20;--g2:#35101b;--rim:rgba(255,210,125,.42);--glass:rgba(35,17,27,.62);--line:rgba(255,210,125,.2);--mut:#e4c9a2}
+body{background:#160d20}
+.orbs{background:radial-gradient(ellipse at 15% 12%,rgba(174,35,54,.42),transparent 42%),radial-gradient(ellipse at 85% 75%,rgba(194,133,38,.25),transparent 40%),linear-gradient(145deg,#100b1a,#35101b 55%,#171020)}
+.orbs b{opacity:.48;filter:saturate(.8)}
+.header,.intro,.section-header,.count-badge,.posts-grid,.cat-tab,.search-input,.btn-refresh,.modal-box,.sub-gate-box,.toast,.footer,.empty-state{border-color:rgba(255,207,112,.3);box-shadow:inset 1px 1px 1px rgba(255,235,190,.18),0 12px 32px rgba(0,0,0,.28)}
+.logo i,.section-icon,.section-view-all,.btn-download{color:#f2bd59}
+.cat-tab.active,.modal-download-btn,.btn-confirm{background:linear-gradient(135deg,#b77b25,#f0c66e);border-color:#f0c66e;color:#251407}
+.btn-youtube{background:linear-gradient(135deg,#9f1d32,#d84a42);border-color:#e16a58}
+.ny-kicker{display:inline-block;margin-bottom:5px;padding:3px 11px;border:1px solid rgba(255,207,112,.5);border-radius:99px;color:#f5cb79;font-size:10px;font-weight:800;letter-spacing:.16em;background:rgba(120,35,38,.24)}
+.year-glow{color:#f5c86b;text-shadow:0 0 12px rgba(255,190,70,.65),0 0 26px rgba(255,100,60,.4);white-space:nowrap}
+.intro h1{color:#fff1d2}
+.ny-sparkles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-image:radial-gradient(2px 2px at 12% 18%,#ffe6a0 50%,transparent 100%),radial-gradient(2px 2px at 78% 24%,#ffb75e 50%,transparent 100%),radial-gradient(2px 2px at 44% 72%,#fff0c2 50%,transparent 100%),radial-gradient(2px 2px at 91% 82%,#ff8b72 50%,transparent 100%);background-size:280px 260px;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35;transform:translateY(0)}to{opacity:.9;transform:translateY(-8px)}}
+.header,.container,.footer{position:relative;z-index:1}
+.sub-gate,.modal-overlay{z-index:9999}
+@media(prefers-reduced-motion:reduce){.ny-sparkles{animation:none}}
+
 </style>
 </head>
 <body>
+<div class="ny-sparkles" aria-hidden="true"></div>
 <div class="orbs" aria-hidden="true"><b style="--s:46vmax;--x:-12vmax;--y:-8vmax;--a:#00c6ff;--b:#0072ff;--dx:30vw;--dy:18vh;--t:14s"></b><b style="--s:30vmax;--x:62vw;--y:4vh;--a:#f857a6;--b:#ff9a44;--dx:-28vw;--dy:30vh;--t:17s"></b><b style="--s:34vmax;--x:4vw;--y:62vh;--a:#43e97b;--b:#38f9d7;--dx:34vw;--dy:-26vh;--t:19s"></b><b style="--s:20vmax;--x:55vw;--y:55vh;--a:#a18cd1;--b:#7f00ff;--dx:-30vw;--dy:-40vh;--t:12s"></b></div>
 
 <!-- ===== CỔNG CHẶN 2 BƯỚC: SUB + LIKE/COMMENT ===== -->
@@ -232,7 +253,8 @@ button:active,.gbtn:active,.modal-download-btn:active,.btn-youtube:active{transf
 <!-- MAIN -->
 <main class="container">
   <div class="intro">
-    <h1>Kho tải xuống</h1>
+    <div class="ny-kicker">✨ HAPPY NEW YEAR ✨</div>
+    <h1>Kho tải xuống <span class="year-glow">2027</span></h1>
     <p>Chọn bài viết và bấm “Tải xuống” để xem link.</p>
   </div>
 
@@ -342,7 +364,8 @@ function showToast(msg, isError = false){
 
 /* ===== CỔNG CHẶN 2 BƯỚC: SUB KÊNH + LIKE/COMMENT VIDEO ===== */
 const GATE_KEY = "subGatePass_v15";
-const SUB_DELAY_MS = 3000;
+const SUB_DELAY_MS = 5000;
+const LIKE_DELAY_MS = 8000;
 const QUICK_MESSAGE = 'Bạn thực hiện thao tác quá nhanh, vui lòng thực hiện lại "chậm hơn".';
 
 const subBtn = $("subBtn");
@@ -406,8 +429,7 @@ function showLikeStep(){
 
 function confirmLike(){
   const elapsed = likeStartedAt ? Date.now() - likeStartedAt : 0;
-  if(elapsed < SUB_DELAY_MS){
-    resetLikeTimer();
+  if(elapsed < LIKE_DELAY_MS){
     likeNote.textContent = QUICK_MESSAGE;
     likeNote.classList.add("warn-note", "shake");
     setTimeout(() => likeNote.classList.remove("shake"), 400);
@@ -423,7 +445,6 @@ function confirmLike(){
 function confirmSub(){
   const elapsed = subStartedAt ? Date.now() - subStartedAt : 0;
   if(elapsed < SUB_DELAY_MS){
-    resetSubTimer();
     subNote.textContent = QUICK_MESSAGE;
     subNote.classList.add("warn-note", "shake");
     setTimeout(() => subNote.classList.remove("shake"), 400);
